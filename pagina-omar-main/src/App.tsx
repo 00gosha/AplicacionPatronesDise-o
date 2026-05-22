@@ -17,6 +17,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import { CardFactory } from "./CardFactory";
 
 const HERO_VIDEO_URL = "/phoenix-hero.mp4";
 const WHATSAPP_NUMBER = "XXXXXXXXXXX";
@@ -358,17 +359,9 @@ function Hero() {
             initial="hidden"
             animate="visible"
           >
-            {trustItems.map((item) => (
-              <motion.div
-                key={item.label}
-                className="rounded-2xl border border-bronze/25 bg-card/60 p-4 text-left backdrop-blur"
-                variants={fadeUp}
-                transition={{ duration: 0.55 }}
-              >
-                <item.icon className="mb-3 h-5 w-5 text-phoenix" />
-                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-ivory">{item.label}</p>
-              </motion.div>
-            ))}
+            {trustItems.map((item) =>
+              CardFactory("trust", { title: item.label, icon: item.icon })
+            )}
           </motion.div>
         </div>
       </div>
@@ -387,15 +380,13 @@ function Services() {
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
       >
-        {services.map((service) => (
-          <motion.article key={service.title} className="premium-card group" variants={fadeUp}>
-            <div className="mb-7 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-phoenix/25 bg-phoenix/10 text-phoenix shadow-ember-soft">
-              <service.icon className="h-7 w-7" />
-            </div>
-            <h3 className="text-lg font-extrabold uppercase tracking-[0.18em] text-ivory">{service.title}</h3>
-            <p className="mt-4 leading-7 text-ash">{service.description}</p>
-          </motion.article>
-        ))}
+      {services.map((service) =>
+        CardFactory("service", {
+          title: service.title,
+          description: service.description,
+          icon: service.icon,
+        })
+      )}
       </motion.div>
     </section>
   );
@@ -500,17 +491,6 @@ function Coverage() {
   );
 }
 
-function GalleryCard({ icon: Icon, title }: IconCardProps) {
-  return (
-    <motion.article className="gallery-card group" variants={fadeUp}>
-      <div className="relative z-10 flex h-full flex-col justify-between">
-        <Icon className="h-9 w-9 text-phoenix transition group-hover:scale-110" />
-        <h3 className="mt-16 text-base font-extrabold uppercase tracking-[0.18em] text-ivory">{title}</h3>
-      </div>
-    </motion.article>
-  );
-}
-
 function Gallery() {
   return (
     <section id="galeria" className="section-shell">
@@ -525,9 +505,9 @@ function Gallery() {
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
       >
-        {galleryItems.map((item) => (
-          <GalleryCard key={item.label} icon={item.icon} title={item.label} />
-        ))}
+      {galleryItems.map((item) =>
+        CardFactory("gallery", { title: item.label, icon: item.icon })
+      )}
       </motion.div>
     </section>
   );
